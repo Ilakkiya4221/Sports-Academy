@@ -1,0 +1,2185 @@
+/*
+ * Author       : zappyworkssoftwaresolutionst39
+ * Generated on : 28-Nov-2025 11:15:17
+ * Version      : 1.0
+ */
+ application "Sports Academy"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form Payment
+		{
+			success message = "Information Added Successfully!"
+			feature property = 128
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Student_Name
+			(
+				type = picklist	
+				displayname = "Student Name"
+				values  = Sports_Enroll[Payment_Status == "UnPaid"].ID
+    			displayformat = [Student_Name + " - " + Phone_Number]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Student_ID
+			(
+    			type = text
+				displayname = "Student ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Sport_Enrolled
+			(
+    			type = text
+				displayname = "Sport Enrolled"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Slot_Selected
+			(
+    			type = textarea
+				displayname = "Slot Selected"
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Amount_to_Pay
+			(
+				displayname = "Amount to Pay"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Paid_Date
+			(
+    			type = date
+				displayname = "Paid Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Paid_Time
+			(
+    			type = time
+				displayname = "Paid Time"
+				initial value = "${zoho.currenttime}"	
+				timedisplayoptions = "hh:mm:ss" 
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Payment_Mode
+			(
+				type = radiobuttons
+				displayname = "Payment Mode"
+				maxchar = 100
+				values = {"Offline","Online"}
+				layout = 2
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Payment_Status
+			(
+				type = radiobuttons
+				displayname = "Payment Status"
+				maxchar = 100
+				values = {"Paid","UnPaid"}
+				initial value = "UnPaid"
+				layout = 2
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					Retry
+					(
+   						type = reset
+   						displayname = "Retry"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Sport_Details
+		{
+			displayname = "Sport Details"
+			success message = "Sport Detail Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Sports
+			(
+				type = picklist	
+				values  = Sports_Type.ID
+    			displayformat = [Sports]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Fees
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have No_Of_Slots
+			(
+				type = number
+				displayname = "No Of Slots"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Sport_Slot_Time
+		{
+			displayname = "Sport Slot Time"
+			success message = "Sport Slot Time Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Sports
+			(
+				type = picklist	
+				displayname = "Sports "
+				values  = Sports_Type.ID
+    			displayformat = [Sports]
+				allow new entries
+				[
+					displayname = "New Sport"
+				]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			SubForm
+			(
+				type = grid
+				must have Days
+				(
+					type = list	
+					values = {"Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"}
+					height = 60px
+					width = medium
+				)
+				must have From
+				(
+    				type = time
+					timedisplayoptions = "hh:mm:ss" 
+					allowedhours = 06:00-23:00
+					width = medium
+				)
+				must have unique To
+				(
+    				type = time
+					timedisplayoptions = "hh:mm:ss" 
+					allowedhours = 06:00-23:00
+					width = medium
+				)
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Sports_Enroll
+		{
+			displayname = "Sports Enroll"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Student_Details
+			(
+				type = picklist	
+				displayname = "Student Details"
+				values  = Student_Details.ID
+    			displayformat = [StudentId + " - " + Name]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Student_Name
+			(
+    			type = text
+				displayname = "Student Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Enroll
+			(
+				type = grid
+				must have Sports_Type
+				(
+					type = picklist	
+					displayname = "Sports Type"
+					values  = Sports_Type.ID
+    				displayformat = [Sports]
+					sortorder = ascending
+					width = medium
+				)
+				must have Slots_Available
+				(
+					type = picklist
+					displayname = "Days available"
+					maxchar = 100
+					values = {"Select"}
+					width = medium
+				)
+				must have Number_Of_Slot
+				(
+					type = number
+					displayname = "Number Of Slot"
+					width = medium
+				)
+				must have Available_Slot
+				(
+					type = list	
+					displayname = "Available Slot"
+					values = {"Select","08:30:00 to 10:00:00","07:00:00 to 08:30:00","15:00:00 to 16:30:00","06:00:00 to 07:30:00","17:00:00 to 18:30:00"}
+					height = 60px
+					width = medium
+				)
+				must have No_of_slot_choosen
+				(
+					type = number
+					displayname = "No of slot choosen"
+					width = medium
+				)
+				must have Fee
+				(
+					type = INR
+					format = commadotindian
+					width = medium
+				)
+				must have Fees_Per_Slot
+				(
+					displayname = "Fees Per Slot"
+					type = INR
+					format = commadotindian
+					width = medium
+				)
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Section1
+			(
+				type = section
+				displayname = "Section"
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+			must have Total
+			(
+				type = INR
+				format = commadotindian
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			must have GST
+			(
+				type = INR
+				format = commadotindian
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			must have Grand_Total
+			(
+				displayname = "Grand Total"
+				type = INR
+				format = commadotindian
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Payment_Status
+			(
+				type = picklist
+				displayname = "Payment Status"
+				maxchar = 100
+				values = {"Paid","UnPaid"}
+				initial value = "UnPaid"
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Sports_Type
+		{
+			displayname = "Sports Type"
+			captcha = true
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have unique Sports
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					Proceed
+					(
+   						type = submit
+   						displayname = "Proceed"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Student_Details
+		{
+			displayname = "Student Details"
+			success message = "Student Detail Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have unique StudentId
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Name
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have unique Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Father_s_Name
+			(
+    			type = text
+				displayname = "Father's Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Mother_s_Name
+			(
+    			type = text
+				displayname = "Mother's Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have unique Emergency_Contact_Number
+			(
+    			type = phonenumber
+				displayname = "Emergency Contact Number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Date_Of_Birth
+			(
+    			type = date
+				displayname = " Date Of Birth"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Age
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list Sports_Type_Report
+		{
+			displayName = "Sports Type Report"
+			show all rows from Sports_Type    
+			(
+				Sports
+				ID
+			)
+		}
+		default list All_Sport_Slot_Time
+		{
+			displayName = "All Sport Slot Time"
+			show all rows from Sport_Slot_Time    
+			(
+				Sports as "Sports "
+				SubForm
+				(
+					field = SubForm.Days + " " + SubForm.From + " " + SubForm.To
+				)
+			)
+			customlayouts
+			(
+				template
+	 			(
+	 	  			displayname="Sports"
+	 	  			content="<panel  \n >\n	<pr \n			width='fill'\n		height='fill'\n>\n	<pc \n		padding = '0px'\n	bgColor = '#E1BDF3'\n\n		width = '100%'\n		hAlign = 'center'\n		vAlign = 'middle'\n>\n	<pr \n			width='fill'\n		height='fill'\n>\n	<pc \n		paddingTop = '17px'\n	paddingLeft = '17px'\n	paddingRight = '0px'\n	paddingBottom = '17px'\n	bgColor = 'transparent'\n\n		width = '24%'\n		hAlign = 'center'\n>\n	<pr \n			width='auto'\n		height='auto'\n>\n	<pc \n	\n>\n	<button \n		margin = '0px'\n	paddingTop = '12px'\n	paddingLeft = '15px'\n	paddingRight = '15px'\n	paddingBottom = '12px'\n\n	color = 'theme'\n	size = '14px'\n	italic = 'true' \n    borderColor = 'theme'\n    borderWidth = '1px'\n	text ='Button'\n		bgColor = 'transparent'\n            bgColorType = 'noFill'\n		cornerRadius = '6px' \n/>\n</pc>\n</pr>\n</pc><pc \n		paddingTop = '17px'\n	paddingLeft = '17px'\n	paddingRight = '0px'\n	paddingBottom = '17px'\n	bgColor = 'transparent'\n\n		width = '25%'\n		hAlign = 'center'\n>\n	<pr \n			width='auto'\n		height='auto'\n>\n	<pc \n	\n>\n	<text \n\n	margin = '0px'\n	padding = '0px'\n	color = '#000000'\n	size = '16px'\n	type = 'Text'\n\n	bgColor = 'transparent'\n        bgColorType = 'noFill'\n	cornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#000000'\n    borderWidth = '0px'\n\n	  value = 'Invoice'\n>\n</text>\n\n</pc>\n</pr>\n</pc><pc \n		paddingTop = '17px'\n	paddingLeft = '17px'\n	paddingRight = '0px'\n	paddingBottom = '17px'\n	bgColor = 'transparent'\n\n		width = '27%'\n		hAlign = 'center'\n>\n	<pr \n			width='auto'\n		height='auto'\n>\n	<pc \n	\n>\n	<image  \n		margin = '0px'\n\n    borderColor = '#AAAAAA'\n    borderWidth = '0px'\n	color = '#000000'\n	bgColor = 'transparent'\n        bgColorType = 'noFill'\n	width = '22px'\n	height = '22px'\n	type = 'icon'\n	value = 'sports-fan'\n	size = '22px'\n	cornerRadius = '0px'\n	iconType = 'outline'\n/>\n</pc>\n</pr>\n</pc><pc \n		padding = '17px'\n	bgColor = '#E1BDF3'\n\n		width = '24%'\n		hAlign = 'center'\n		vAlign = 'middle'\n>\n	<pr \n			width='auto'\n		height='auto'\n>\n	<pc \n	\n>\n	<text \n\n	margin = '0px'\n	padding = '0px'\n	color = '#000000'\n	size = '20px'\n	bold = 'true' \n	type = 'field'\n\n	bgColor = 'transparent'\n        bgColorType = 'noFill'\n	cornerRadius = '0px'\n\n    lineHeight = '27'\n    numOfLines = '1'\n\n\n\n\n    borderColor = '#000000'\n    borderWidth = '0px'\n\n	  value = 'Sports'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>"
+	    		)
+			)
+		}
+		default list All_Sport_Details
+		{
+			displayName = "All Sport Details"
+			show all rows from Sport_Details    
+			(
+				Sports
+				Fees
+				No_Of_Slots as "No Of Slots"
+			)
+		}
+		default list All_Student_Details
+		{
+			displayName = "All Student Details"
+			show all rows from Student_Details    
+			(
+				Name
+				Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Father_s_Name as "Father's Name"
+				Mother_s_Name as "Mother's Name"
+				Emergency_Contact_Number as "Emergency Contact Number"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Date_Of_Birth as " Date Of Birth"
+				Age
+				StudentId
+			)
+		}
+		default list Sports_Enroll_Report
+		{
+			displayName = "Sports Enroll Report"
+			show all rows from Sports_Enroll    
+			(
+				Student_Details as "Student Details"
+				Enroll.Sports_Type as "Enroll"
+				Total
+				GST
+				Grand_Total as "Grand Total"
+				Student_Name as "Student Name"
+				Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Payment_Status as "Payment Status"
+			)
+		}
+		default list Payment_Report
+		{
+			displayName = "Payment Report"
+			show all rows from Payment    
+			(
+				Student_Name as "Student Name"
+				Student_ID as "Student ID"
+				Sport_Enrolled as "Sport Enrolled"
+				Slot_Selected as "Slot Selected"
+				Amount_to_Pay as "Amount to Pay"
+				Paid_Date as "Paid Date"
+				Paid_Time as "Paid Time"
+				Payment_Mode as "Payment Mode"
+				Payment_Status as "Payment Status"
+				Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+			)
+		}
+	}
+	pages
+	{
+		page Home
+		{
+			displayname = "Home"
+			Content="<zml    \t\t\n\t\t\n\t\t\n\t\t\twebDeviceConfig='{\"layout\":{\"displayType\":\"plain\",\"design\":\"fluid\",\"style\":\"padding-right:0px;padding-top:0px;padding-bottom:0px;padding-left:0px;\"}}'\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<panel elementName='Panel 1'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#595959'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n\t\thAlign = 'right'\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#FFFFFF'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'Champion\u2019s Forge'\n>\n<\/text>\n\n<\/pc>\n<\/pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '3px'\n\tpadding = '0px'\n\tcolor = '#CC81EC'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#00D9B1'\n    borderWidth = '0px'\n\n\t  value = 'Victory Arena'\n>\n<\/text>\n\n<\/pc>\n<\/pr>\n<\/pc><pc \n\t\n>\n\t<image  \n\t\tmarginLeft = '7px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '0px'\n\n    borderColor = '#FFFFFF'\n    borderWidth = '0px'\n\tcolor = '#FFFFFF'\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\twidth = '60px'\n\theight = '60px'\n\ttype = 'gallery'\n\tvalue = 'running.png'\n\tcornerRadius = '100px'\n\/>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column>\n<\/row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<form \n\telementName='Form'\n\n\tappLinkName = 'thisapp'\n\tlinkName = 'Sports_Enroll'\n\theightType = 'auto'\n\turlType = 'none'\n\tzc_SuccMsg = 'Success!!'\n\tzc_Header = 'false'\n\tzc_SubmitVal = 'Proceed'\n\/> \n<\/column>\n<\/row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<panel elementName='Panel'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n\t\tvAlign = 'middle'\n>\n\t<button \n\t\tmargin = '0px'\n\tpaddingTop = '12px'\n\tpaddingLeft = '15px'\n\tpaddingRight = '15px'\n\tpaddingBottom = '12px'\n\n    action = 'OpenForm'\n\t\tparameters = 'Navigate' \n\t\tcomponentLinkName = 'Student_Details'\n\t\ttarget = 'popup'\n\t\tpopupWidth = '600px'\n\t  \tpopupHeight = '600px'\n\tcolor = '#FFFFFF'\n\tsize = '16px'\n    borderColor = '#FFFFFF'\n    borderWidth = '0px'\n\ttext ='Click Here to Go Student Details'\n\t\tbgColor = 'theme'\n\t\tcornerRadius = '60px' \n\/>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column>\n<\/row>\n<\/layout>\n<\/zml>"
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			GeneratingStudentID as "GeneratingStudentID"
+			{
+				type =  form
+				form = Student_Details
+				record event = on add
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.StudentId = "StdID - 10" + Student_Details.count().toString();
+						)
+					}
+				}
+
+			}
+			SfetchingSporttype as "SfetchingSporttype"
+			{
+				type =  form
+				form = Sports_Enroll
+				record event = on add or edit
+
+				on user input of Enroll.Sports_Type
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(row.Sports_Type != null)
+										{
+											for each  r in input.Enroll
+											{
+												fetching = Sport_Details[Sports == r.Sports_Type];
+												r.Fee=fetching.Fees;
+												r.Number_Of_Slot=fetching.No_Of_Slots;
+											}
+										}
+										else
+										{
+											row.Fee=null;
+										}
+						)
+					}
+				}
+
+			}
+			fetchingSlotTime as "fetchingSlotTime"
+			{
+				type =  form
+				form = Sports_Enroll
+				record event = on add or edit
+
+				on user input of Enroll.Sports_Type
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(row.Sports_Type != null)
+										{
+											for each  c in input.Enroll
+											{
+												fetching1 = Sport_Slot_Time[Sports == c.Sports_Type];
+												for each  m in fetching1.SubForm
+												{
+													concatTime = m.From.toString() + " to " + m.To.toString();
+													row.Available_Slot:ui.add(concatTime);
+												}
+											}
+										}
+										else
+										{
+											row.Available_Slot=null;
+										}
+						)
+					}
+				}
+
+			}
+			GeneratingAge as "GeneratingAge"
+			{
+				type =  form
+				form = Student_Details
+				record event = on add or edit
+
+				on user input of Date_Of_Birth
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Date_Of_Birth > zoho.currentdate)
+										{
+											alert "Enter Valid DOB";
+											input.Date_Of_Birth = null;
+										}
+										else
+										{
+											if(input.Date_Of_Birth != null)
+											{
+												input.Age = input.Date_Of_Birth.yearsBetween(zoho.currentdate);
+											}
+											else
+											{
+												input.Age = null;
+											}
+										}
+						)
+					}
+				}
+
+			}
+			validatinonminus as "validatinonminus"
+			{
+				type =  form
+				form = Sport_Details
+				record event = on add or edit
+
+				on user input of No_Of_Slots
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.No_Of_Slots <= 0)
+										{
+											alert "Invalid data";
+											input.No_Of_Slots = null;
+										}
+						)
+					}
+				}
+
+			}
+			validatinonminus1 as "validatinonminus"
+			{
+				type =  form
+				form = Sport_Details
+				record event = on add or edit
+
+				on user input of Fees
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Fees <= 0)
+										{
+											alert "Invalid Data";
+											input.Fees = null;
+										}
+						)
+					}
+				}
+
+			}
+			Send_Email_Form_Propertie as "Send Email - Form Properties"
+			{
+				type =  presuccess
+				form = Sports_Type
+				on start
+				{
+					actions 
+					{
+						sendmail
+						(
+							from : "zoho.adminuserid"
+							to : "zoho.adminuserid"
+							subject : "Sports Academy : New entry added"
+							message : "Hello,<br/><br/>A new entry added in 'Sports Type' form of 'Sports Academy' application.<br/>"
+							attachments : template : _default as inline
+						)
+					}
+				}
+			}
+			Direct_to_Form_Properties as "Direct to - Form Properties"
+			{
+				type =  presuccess
+				form = Sports_Type
+				on start
+				{
+					actions 
+					{
+						openURL("https://chatgpt.com/","new window");
+					}
+				}
+			}
+			Disable as "Disable"
+			{
+				type =  form
+				form = Student_Details
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable Age,StudentId;
+					}
+				}
+
+			}
+			Disable1 as "Disable"
+			{
+				type =  form
+				form = Sports_Enroll
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable Grand_Total,GST,Total;
+					}
+				}
+
+			}
+			disable2 as "disable"
+			{
+				type =  form
+				form = Sports_Enroll
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											disable Enroll.Fee;
+										disable Enroll.Number_Of_Slot;
+										disable Enroll.Fees_Per_Slot;
+										disable Enroll.No_of_slot_choosen;
+						)
+					}
+				}
+
+			}
+			ValidationONtime1 as "ValidationONtime"
+			{
+				type =  form
+				form = Sport_Slot_Time
+				record event = on add or edit
+
+				on user input of SubForm.To
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(row.From == row.To)
+										{
+											alert "Inavlid Time";
+											row.From=null;
+											row.To=null;
+										}
+						)
+					}
+				}
+
+			}
+			fetchingName as "fetchingName"
+			{
+				type =  form
+				form = Sports_Enroll
+				record event = on add or edit
+
+				on user input of Student_Details
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											fetching = Student_Details[StudentId == input.Student_Details.StudentId];
+										input.Student_Name = fetching.Name;
+										input.Phone_Number = fetching.Phone_Number;
+						)
+					}
+				}
+
+			}
+			PaymentStatus as "PaymentStatus"
+			{
+				type =  form
+				form = Payment
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Payment_Status = "Paid";
+										fetching = Sports_Enroll[Student_Details.StudentId == input.Student_ID];
+										fetching.Payment_Status="Paid";
+						)
+					}
+				}
+
+			}
+			fetchingDetails as "fetchingDetails"
+			{
+				type =  form
+				form = Payment
+				record event = on add or edit
+
+				on user input of Student_Name
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											fetching = Sports_Enroll[ID == input.Student_Name];
+										input.Student_ID = fetching.Student_Details.StudentId;
+										input.Amount_to_Pay = fetching.Grand_Total;
+										input.Slot_Selected = fetching.Enroll.Available_Slot;
+										input.Sport_Enrolled = fetching.Enroll.Sports_Type.Sports;
+										input.Phone_Number = fetching.Phone_Number;
+						)
+					}
+				}
+
+			}
+			Send_Email_Form_Propertie1 as "Send Email - Form Properties"
+			{
+				type =  presuccess
+				form = Payment
+				on start
+				{
+					actions 
+					{
+						sendmail
+						(
+							from : "zoho.adminuserid"
+							to : "zoho.adminuserid"
+							subject : "Sports Academy : New entry added"
+							message : "Hello,<br/><br/>A new entry added in 'Payment' form of 'Sports Academy' application.<br/>"
+							attachments : template : _default as inline
+						)
+					}
+				}
+			}
+			DynamicDroping as "DynamicDroping"
+			{
+				type =  form
+				form = Payment
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											getValue = Sports_Enroll[ID != null].ID.getAll();
+										var1 = Payment[ID != null].Student_Name.getAll();
+										getValue.removeAll(var1);
+										input.Student_Name:ui.add(getValue);
+						)
+					}
+				}
+
+			}
+			Disable3 as "Disable"
+			{
+				type =  form
+				form = Payment
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable Amount_to_Pay,Paid_Date,Paid_Time,Payment_Status,Phone_Number,Slot_Selected,Sport_Enrolled;
+					}
+				}
+
+			}
+			FetchingDays as "FetchingDays"
+			{
+				type =  form
+				form = Sports_Enroll
+				record event = on add or edit
+
+				on user input of Enroll.Sports_Type
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											fetching1 = Sport_Slot_Time[Sports == row.Sports_Type];
+										all_days = fetching1.SubForm.Days.getall();
+										all_days = all_days.distinct();
+										selectedList = list();
+										for each  r in input.Enroll
+										{
+											if(r.Sports_Type == row.Sports_Type)
+											{
+												selectedList.add(r.Slots_Available);
+											}
+										}
+										all_days.removeAll(selectedList);
+										row.Slots_Available:ui.add(all_days);
+						)
+					}
+				}
+
+			}
+			CalculatingSlotCharge as "CalculatingSlotCharge"
+			{
+				type =  form
+				form = Sports_Enroll
+				record event = on add or edit
+
+				on user input of Enroll.Available_Slot
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											for each  var in input.Enroll
+										{
+											row.No_of_slot_choosen=0;
+											for each  var1 in var.Available_Slot
+											{
+												if(var.Sports_Type == row.Sports_Type)
+												{
+													row.No_of_slot_choosen=row.No_of_slot_choosen + 4;
+													PerSlotFee = row.Fee / row.Number_Of_Slot;
+													row.Fees_Per_Slot=PerSlotFee * row.No_of_slot_choosen;
+												}
+												else
+												{
+													row.Fees_Per_Slot=null;
+													row.No_of_slot_choosen=null;
+												}
+											}
+										}
+										input.Total = input.Enroll.sum(Fees_Per_Slot);
+										input.GST = input.Total * 0.18;
+										input.Grand_Total = input.Total + input.GST;
+										if(row.Number_Of_Slot == row.No_of_slot_choosen)
+										{
+											alert "Limit reached.";
+										}
+						)
+					}
+				}
+
+			}
+			Direct_to_Form_Properties1 as "Direct to - Form Properties"
+			{
+				type =  presuccess
+				form = Sports_Enroll
+				on start
+				{
+					actions 
+					{
+						openURL("#Form:Payment","new window");
+					}
+				}
+			}
+			Validating_on_limit as "Validating on limit"
+			{
+				type =  form
+				form = Sports_Enroll
+				record event = on add or edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(Enroll.No_of_slot_choosen == input.Enroll.Number_Of_Slot)
+										{
+											alert "Limit Reached";
+											cancel submit;
+										}
+						)
+					}
+				}
+
+			}
+			removing_Row as "removing Row"
+			{
+				type =  form
+				form = Sports_Enroll
+				record event = on add or edit
+
+				on delete row of Enroll
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(row.Fees_Per_Slot != null)
+										{
+											input.Total = input.Total - row.Fees_Per_Slot;
+											input.GST = input.Total * 0.18;
+											input.Grand_Total = input.Total + input.GST;
+										}
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+		approval
+		{
+			ApprovingEnrollment as "ApprovingEnrollment"
+			{
+				type =  approval
+				form = Payment
+				display fields = [Student_Name,Student_ID,Phone_Number,Sport_Enrolled,Slot_Selected,Amount_to_Pay,Paid_Date]
+				on start
+				{
+				}
+				on level 1
+				{
+					on approve 
+					{
+						actions 
+						{
+							sendmail
+							(
+								from : zoho.loginuserid
+								to : approver.submitter,"zoho.adminuserid"
+								subject : "Approval Request"
+								message : "<div> Dear&nbsp;${Student_Name},<br></div><div>&nbsp; &nbsp; &nbsp; &nbsp;&nbsp;<br></div><div>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Your Enrollment on ${Sport_Enrolled} has successfully Approved.<br></div><div><br></div><div><br></div><div><br></div><div>Thank You.</div>"
+							)
+						}
+					}
+					on reject
+					{
+
+						actions 
+						{
+							sendmail
+							(
+								from : zoho.loginuserid
+								to : approver.submitter
+								subject : "Approval Request"
+								message : "Your request has been rejected."
+							)
+						}
+					}
+				}
+			}
+		}
+
+
+
+		payment	{
+			payment as "payment"
+			{
+				type =  payment
+				form = Payment[Payment_Mode == "Online"]
+					status = inactive
+				amount field = Amount_to_Pay
+				on success
+				{
+						actions 
+						{
+							sendmail
+							(
+								from : "zoho.adminuserid"
+								to : "zoho.loginuserid"
+								subject : "Payment Notification"
+								message : "<table width=\"750\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tbody><tr><td valign=\"top\" align=\"center\"><div style=\"width:750px; padding:20px; font-family:Lato,Arial,Helvetica,sans-serif; font-size:14px; color:#000; text-align:left;\"><div style=\"background:#33bc6e; height:76px; text-align:center; padding-top:20px; display:block\"><div style=\"font-size:15px; color:#fff;padding-bottom:6px;\">Payment Received<br></div><div style=\"font-size:30px; color:#fff;\">${Amount_to_Pay} INR<br></div></div><div style=\"padding:40px; background:#fbfbfb;\"><div style=\"padding:0px 0 0 0; font-size:14px; color:#000; font-weight:bold;\">Dear ${zoho.loginuserid},<br></div><div style=\"padding:10px 0 70px 0; font-size:13px; color:#000; line-height:22px;\">We’re delighted to let you know that your payment of ${Amount_to_Pay} INR was successful. \n          Thank you for choosing us and we hope you had a great  experience.<br></div><div style=\"padding:40px 0 0 0; font-size:14px; color:#000;font-weight:bold;\">Regards,<br></div><div style=\"padding:8px 0 0 0; font-size:14px; color:#000;\">${zoho.adminuserid}<br></div></div><div style=\"height:2px; overflow:hidden;line-height:0px;background:#33bc6e;\"><br></div></div></td></tr></tbody></table>"
+							)
+						}
+				}
+				on failure
+				{
+						actions 
+						{
+							sendmail
+							(
+								from : "zoho.adminuserid"
+								to : "zoho.loginuserid"
+								subject : "Payment Notification"
+								message : "<html><head>\n<meta charset=\"UTF-8\">\n<title>Email Templates</title>\n</head>\n<body>\n<table width=\"750\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\">\n  <tbody><tr>\n    <td valign=\"top\" align=\"center\">\n   <div style=\" width:750px; padding:20px; font-family:Lato,Arial,Helvetica,sans-serif; font-size:14px; color:#000; text-align:left;\">\n          <div style=\"height:2px; overflow:hidden;line-height:0px;background:#33bc6e;\"></div>\n        <div style=\"padding:40px; background:#fbfbfb;\">\n        <div style=\"padding:0px 0 0 0; font-size:14px; color:#000; font-weight:bold;\">Dear ${zoho.loginuserid},</div>\n        <div style=\"padding:10px 0 70px 0; font-size:13px; color:#000; line-height:22px;\"> We’re sorry to let you know that your payment of ${Amount_to_Pay} INR has failed. Please try again.</div>\n        <div style=\"padding:40px 0 0 0; font-size:14px; color:#000;font-weight:bold;\">Regards,</div>\n        <div style=\"padding:8px 0 0 0; font-size:14px; color:#000;\">${zoho.adminuserid}</div>\n      </div>\n      <div style=\"height:2px; overflow:hidden;line-height:0px;background:#33bc6e;\"></div>\n      </div>\n      </td>\n  </tr>\n</tbody></table>\n</body>\n</html>"
+							)
+						}
+				}
+			}
+		}
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+	customize
+	{
+		icon
+		{
+			image = "image_1764308365681.jpg"
+		}
+	}
+
+	web
+	{
+		forms
+		{
+			form Payment
+			{
+				label placement = left
+			}
+			form Sport_Details
+			{
+				label placement = left
+			}
+			form Sport_Slot_Time
+			{
+				label placement = right
+			}
+			form Sports_Enroll
+			{
+				label placement = top
+			}
+			form Sports_Type
+			{
+				label placement = left
+			}
+			form Student_Details
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report Sports_Type_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Sports
+								ID
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Sports
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Sport_Slot_Time
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Sports as "Sports "
+								SubForm.Days as "SubForm"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Sports as "Sports "
+								SubForm.Days as "SubForm"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Sport_Details
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Sports
+								Fees
+								No_Of_Slots as "No Of Slots"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Sports
+								Fees
+								No_Of_Slots as "No Of Slots"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Student_Details
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Name
+								Phone_Number as "Phone"
+								Father_s_Name as "Father's Name"
+								Mother_s_Name as "Mother's Name"
+								Emergency_Contact_Number as "Emergency Contact Number"
+								Date_Of_Birth as " Date Of Birth"
+								Age
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Name
+								Phone_Number as "Phone"
+								Father_s_Name as "Father's Name"
+								Mother_s_Name as "Mother's Name"
+								Emergency_Contact_Number as "Emergency Contact Number"
+								Date_Of_Birth as " Date Of Birth"
+								Age
+								StudentId
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Sports_Enroll_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Student_Details as "Student Details"
+								Enroll.Sports_Type as "Enroll"
+								Total
+								GST
+								Grand_Total as "Grand Total"
+								Student_Name as "Student Name"
+								Phone_Number as "Phone"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Student_Details as "Student Details"
+								Enroll.Sports_Type as "Enroll"
+								Total
+								GST
+								Grand_Total as "Grand Total"
+								Student_Name as "Student Name"
+								Phone_Number as "Phone"
+								Payment_Status as "Payment Status"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Payment_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Student_Name as "Student Name"
+								Student_ID as "Student ID"
+								Sport_Enrolled as "Sport Enrolled"
+								Slot_Selected as "Slot Selected"
+								Amount_to_Pay as "Amount to Pay"
+								Paid_Date as "Paid Date"
+								Paid_Time as "Paid Time"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Student_Name as "Student Name"
+								Student_ID as "Student ID"
+								Sport_Enrolled as "Sport Enrolled"
+								Slot_Selected as "Slot Selected"
+								Amount_to_Pay as "Amount to Pay"
+								Paid_Date as "Paid Date"
+								Paid_Time as "Paid Time"
+								Payment_Mode as "Payment Mode"
+								Payment_Status as "Payment Status"
+								Phone_Number as "Phone"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+					designcomponent designcomponent1
+					{
+						type = separator
+						separator = "text"
+						text = "Victory Arena"
+					}
+				section Home
+				{
+					displayname = "Home"
+					icon = "users-2-home"
+					page Home
+					{
+						icon = "users-2-home"
+					}
+				}
+				section Sports_Type
+				{
+					displayname = "Sports Type"
+					icon = "tech-2-keyboard-wireless"
+					form  Sports_Type
+					{
+						icon = "tech-2-keyboard-wireless"
+					}
+					report Sports_Type_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section Sport_Slot_Time
+				{
+					displayname = "Sport Slot Time"
+					icon = "users-2-a-time"
+					form  Sport_Slot_Time
+					{
+						icon = "users-2-a-time"
+					}
+					report All_Sport_Slot_Time
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Sport_Details
+				{
+					displayname = "Sport Details"
+					icon = "travel-pool"
+					form  Sport_Details
+					{
+						icon = "travel-pool"
+					}
+					report All_Sport_Details
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Student_Details
+				{
+					displayname = "Student Details"
+					icon = "education-pencil-47"
+					form  Student_Details
+					{
+						icon = "education-pencil-47"
+					}
+					report All_Student_Details
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Sports_Enroll
+				{
+					displayname = "Sports Enroll"
+					icon = "education-school"
+					form  Sports_Enroll
+					{
+						icon = "education-school"
+					}
+					report Sports_Enroll_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Payment
+				{
+					displayname = "Payment"
+					icon = "tech-desktop"
+					form  Payment
+					{
+						icon = "tech-desktop"
+					}
+					report Payment_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = solid
+					show = {section,component}
+				}
+			}
+		}
+		customize
+		{
+			new theme = 8
+			font = "zohopuvi"
+			color options
+			{
+				menu color = "#1c7d6c"
+				header color = "#2eb79f"
+				name = "custom_color"
+				brand color = "#1d508e"
+				type = "custom"
+				sub menu color = "#2eb79f"
+			}
+			logo
+			{
+				preference = "app_icon"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Payment
+			{
+				label placement = auto
+			}
+			form Sport_Details
+			{
+				label placement = auto
+			}
+			form Sport_Slot_Time
+			{
+				label placement = auto
+			}
+			form Sports_Enroll
+			{
+				label placement = auto
+			}
+			form Sports_Type
+			{
+				label placement = auto
+			}
+			form Student_Details
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				type = "custom"
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Payment
+			{
+				label placement = auto
+			}
+			form Sport_Details
+			{
+				label placement = auto
+			}
+			form Sport_Slot_Time
+			{
+				label placement = auto
+			}
+			form Sports_Enroll
+			{
+				label placement = auto
+			}
+			form Sports_Type
+			{
+				label placement = auto
+			}
+			form Student_Details
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				type = "custom"
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}
